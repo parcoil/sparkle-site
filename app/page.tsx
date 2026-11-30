@@ -64,9 +64,15 @@ const faqs = [
   },
 ];
 
+const smoothEase = [0.22, 1, 0.36, 1] as const;
+
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: smoothEase },
+  },
 };
 
 const staggerContainer = {
@@ -74,19 +80,29 @@ const staggerContainer = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.06,
+      duration: 0.55,
+      ease: smoothEase,
+      staggerChildren: 0.08,
     },
   },
 };
 
 const fadeInLeft = {
   hidden: { opacity: 0, x: -30 },
-  visible: { opacity: 1, x: 0 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.55, ease: smoothEase },
+  },
 };
 
 const fadeInRight = {
   hidden: { opacity: 0, x: 30 },
-  visible: { opacity: 1, x: 0 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.55, ease: smoothEase },
+  },
 };
 
 export default function Home() {
@@ -148,7 +164,7 @@ export default function Home() {
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.5, ease: smoothEase }}
               className="mt-4 mb-6 w-full max-w-md"
             >
               <Alert className="text-center">
@@ -163,10 +179,8 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.5, rotate: -180 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{
-              duration: 0.5,
-              type: "spring",
-              stiffness: 200,
-              damping: 20,
+              duration: 0.7,
+              ease: smoothEase,
             }}
             whileHover={{ scale: 1.1, rotate: 5 }}
             onClick={replayLogoAnimation}
@@ -183,7 +197,7 @@ export default function Home() {
           >
             <motion.h1
               variants={fadeInUp}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.55, ease: smoothEase }}
               className="mb-4 text-center text-4xl font-medium sm:text-5xl md:text-7xl"
             >
               Take control of your PC.
@@ -191,7 +205,7 @@ export default function Home() {
 
             <motion.p
               variants={fadeInUp}
-              transition={{ duration: 0.35, delay: 0.06 }}
+              transition={{ duration: 0.55, delay: 0.06, ease: smoothEase }}
               className="text-center text-base text-muted-foreground sm:text-lg"
             >
               Open-Source tool to optimize Windows and boost gaming performance
@@ -216,7 +230,7 @@ export default function Home() {
                   key={version}
                   initial={{ opacity: 0, scale: 0.5, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  transition={{ duration: 0.45, ease: smoothEase }}
                   className="font-semibold text-primary"
                 >
                   {version || "..."}
@@ -234,9 +248,8 @@ export default function Home() {
                   initial={{ opacity: 0, scale: 0.5, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{
-                    type: "spring",
-                    stiffness: 300,
-                    damping: 20,
+                    duration: 0.45,
+                    ease: smoothEase,
                     delay: 0.06,
                   }}
                   className="font-semibold text-primary"
@@ -255,7 +268,7 @@ export default function Home() {
           >
             <motion.div
               variants={fadeInUp}
-              transition={{ duration: 0.3, delay: 0.12 }}
+              transition={{ duration: 0.45, delay: 0.12, ease: smoothEase }}
             >
               <a
                 href={exeUrl}
@@ -268,7 +281,7 @@ export default function Home() {
 
             <motion.a
               variants={fadeInUp}
-              transition={{ duration: 0.3, delay: 0.12 }}
+              transition={{ duration: 0.45, delay: 0.12, ease: smoothEase }}
               href="https://github.com/Parcoil/Sparkle"
               className="w-full sm:w-auto"
             >
@@ -300,7 +313,7 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.3, delay: 0.18 }}
+            transition={{ duration: 0.45, delay: 0.18, ease: smoothEase }}
             className="mt-4 flex flex-col items-center justify-center space-y-2 px-4 text-center sm:hidden"
           >
             <p className="text-sm font-semibold text-primary">
@@ -320,14 +333,14 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.3, ease: smoothEase }}
           >
             <CodeTabs tabs={installMethods} className="w-sm gap-0 mt-4 z-40!" />
           </motion.div> */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.3 }}
+            transition={{ duration: 0.555, delay: 0.3, ease: smoothEase }}
             className="mt-4"
           >
             <Link
@@ -341,7 +354,7 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.42 }}
+            transition={{ duration: 0.65, delay: 0.42, ease: smoothEase }}
             whileHover={{ scale: 1.05 }}
             className="mt-10 w-full max-w-200"
           >
@@ -433,7 +446,7 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
               variants={fadeInUp}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.5555, ease: smoothEase }}
               className="font-bold text-center text-3xl"
             >
               Features
@@ -443,7 +456,7 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
               variants={fadeInLeft}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.55, ease: smoothEase }}
               className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 py-12 sm:px-6 md:flex-row lg:px-8"
             >
               <div className="w-full md:w-1/2">
@@ -460,7 +473,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInRight}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 whileHover={{ scale: 1.02 }}
                 className="w-full md:w-1/2"
               >
@@ -478,7 +491,7 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
               variants={fadeInRight}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.55, ease: smoothEase }}
               className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 py-12 sm:px-6 md:flex-row lg:px-8"
             >
               <motion.div
@@ -486,7 +499,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInLeft}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 whileHover={{ scale: 1.02 }}
                 className="w-full md:w-1/2"
               >
@@ -502,7 +515,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInRight}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 className="w-full md:w-1/2"
               >
                 <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -520,7 +533,7 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
               variants={fadeInLeft}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.55, ease: smoothEase }}
               className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 py-12 sm:px-6 md:flex-row lg:px-8"
             >
               <motion.div
@@ -528,7 +541,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInLeft}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 className="w-full md:w-1/2"
               >
                 <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -544,7 +557,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInRight}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 whileHover={{ scale: 1.02 }}
                 className="w-full md:w-1/2"
               >
@@ -562,7 +575,7 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
               variants={fadeInRight}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.55, ease: smoothEase }}
               className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 py-12 sm:px-6 md:flex-row lg:px-8"
             >
               <motion.div
@@ -570,7 +583,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInLeft}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 whileHover={{ scale: 1.02 }}
                 className="w-full md:w-1/2"
               >
@@ -586,7 +599,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInRight}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 className="w-full md:w-1/2"
               >
                 <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -605,7 +618,7 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
               variants={fadeInLeft}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.55, ease: smoothEase }}
               className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 py-12 sm:px-6 md:flex-row lg:px-8"
             >
               <motion.div
@@ -613,7 +626,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInLeft}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 className="w-full md:w-1/2"
               >
                 <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -629,7 +642,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInRight}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 whileHover={{ scale: 1.02 }}
                 className="w-full md:w-1/2"
               >
@@ -647,7 +660,7 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
               variants={fadeInRight}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.55, ease: smoothEase }}
               className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 py-12 sm:px-6 md:flex-row lg:px-8"
             >
               <motion.div
@@ -655,7 +668,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInLeft}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 whileHover={{ scale: 1.02 }}
                 className="w-full md:w-1/2"
               >
@@ -671,7 +684,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeInRight}
-                transition={{ duration: 0.4, delay: 0.05 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: smoothEase }}
                 className="w-full md:w-1/2"
               >
                 <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -690,7 +703,7 @@ export default function Home() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-100px" }}
                 variants={fadeInUp}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: 0.5555, ease: smoothEase }}
                 className="text-center"
               >
                 <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -712,7 +725,7 @@ export default function Home() {
                     <motion.div
                       key={faq.question}
                       variants={fadeInUp}
-                      transition={{ duration: 0.25, delay: index * 0.03 }}
+                      transition={{ duration: 0.55, delay: index * 0.03, ease: smoothEase }}
                     >
                       <AccordionItem value={faq.question}>
                         <AccordionTrigger>{faq.question}</AccordionTrigger>
