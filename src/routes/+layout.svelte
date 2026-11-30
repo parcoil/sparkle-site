@@ -5,7 +5,6 @@
 	import { ModeWatcher } from 'mode-watcher';
 	import Nav from '#lib/components/nav.svelte';
 	import Footer from '#lib/components/footer.svelte';
-	import MaintenancePage from '#lib/components/maintenance-page.svelte';
 	import { fallbackReleaseInfo } from '#lib/releases.ts';
 	import { Toaster } from '#lib/components/ui/sonner/index.js';
 	import { browser } from '$app/env';
@@ -30,12 +29,7 @@
 </script>
 
 <svelte:head>
-	{#if data.maintenance}
-		<title>Under Maintenance | Sparkle Debloater</title>
-		<meta name="robots" content="noindex, nofollow" />
-	{:else}
-		<title>Sparkle Debloater</title>
-	{/if}
+	<title>Sparkle Debloater</title>
 	<link rel="icon" href="/sparklelogo.png" />
 	<script
 		async
@@ -56,13 +50,9 @@
 
 <ModeWatcher />
 
-{#if data.maintenance}
-	<MaintenancePage />
-{:else}
-	<Nav releaseInfo={data.releaseInfo ?? fallbackReleaseInfo} />
-	<Toaster />
-	<div class="min-h-screen pt-16">
-		{@render children?.()}
-	</div>
-	<Footer latestPost={data.latestPost} />
-{/if}
+<Nav releaseInfo={data.releaseInfo ?? fallbackReleaseInfo} />
+<Toaster />
+<div class="min-h-screen pt-16">
+	{@render children?.()}
+</div>
+<Footer latestPost={data.latestPost} />

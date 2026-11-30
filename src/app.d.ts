@@ -7,7 +7,6 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		interface PageData {
-			maintenance?: boolean;
 			releaseInfo?: ReleaseInfo;
 			latestPost?: { slug: string; title: string } | null;
 		}
