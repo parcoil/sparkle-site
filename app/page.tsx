@@ -2,16 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Download, ChevronDown, ArrowRight } from "lucide-react";
+import { Download, ArrowRight } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
-
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import Script from "next/script";
 import { ThemedScreenshot } from "@/components/themed-screenshot";
@@ -21,7 +13,6 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
-import { CodeTabs } from "@/components/code-tabs";
 import ReactLenis from "lenis/react";
 import Link from "next/link";
 import GithubIcon from "@/components/githubicon";
