@@ -187,7 +187,7 @@ export default function Home() {
             className="mb-6 h-20 w-20 sm:h-24 sm:w-24"
           />
 
-          <h1 className="animate-gradient mb-4 bg-linear-to-r from-[#0096ff] to-[#0042ff] bg-clip-text text-center text-4xl font-bold text-transparent sm:text-5xl md:text-7xl">
+          <h1 className="mb-4 text-center text-4xl font-semibold text-foreground sm:text-5xl md:text-7xl">
             Sparkle
           </h1>
 

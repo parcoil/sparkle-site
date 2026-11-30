@@ -20,7 +20,7 @@ export default function DebloatPage() {
 		<>
 			<div className="mt-20 flex min-h-screen flex-col items-center justify-center px-4 py-6 sm:px-6 lg:px-8">
 				<div className="flex w-full max-w-3xl flex-col items-center text-center">
-					<h1 className="animate-gradient line-height-12 mb-4 bg-gradient-to-r from-[#0096ff] to-[#0042ff] bg-clip-text pb-2 text-3xl font-bold text-transparent sm:text-4xl md:text-5xl">
+					<h1 className="line-height-12 mb-4 pb-2 text-3xl font-semibold text-foreground sm:text-4xl md:text-5xl">
 						Debloat your PC without installing Sparkle
 					</h1>
 

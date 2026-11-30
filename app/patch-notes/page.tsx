@@ -79,7 +79,7 @@ export default async function PatchNotesPage() {
     <div className="container mx-auto mt-5 min-h-screen px-4 py-12">
       <div className="mx-auto max-w-3xl">
         <div className="mb-12 text-center">
-          <h1 className="animate-gradient mb-4 bg-linear-to-r from-[#0096ff] to-[#0042ff] bg-clip-text pb-2 text-4xl font-bold text-transparent sm:text-5xl">
+          <h1 className="mb-4 pb-2 text-4xl font-semibold text-foreground sm:text-5xl">
             Patch Notes
           </h1>
           <p className="text-lg text-muted-foreground">
