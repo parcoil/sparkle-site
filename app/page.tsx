@@ -13,7 +13,6 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
-import ReactLenis from "lenis/react";
 import Link from "next/link";
 import GithubIcon from "@/components/githubicon";
 import { useRelease } from "@/components/release-provider";
@@ -143,7 +142,6 @@ export default function Home() {
         crossOrigin="anonymous"
         strategy="beforeInteractive"
       />
-      <ReactLenis root />
       <div className="mt-10 flex min-h-screen flex-col items-center justify-center px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex w-full max-w-5xl flex-col items-center justify-center">
           {searchParams?.get("ref") === "parcoil-sparkle-page" && (
