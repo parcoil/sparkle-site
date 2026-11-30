@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "bun run prebuild && next dev",
-    "prebuild": "bun run prebuild.ts",
+    "dev": "pnpm run prebuild && next dev",
+    "prebuild": "node prebuild.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
