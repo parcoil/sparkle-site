@@ -1,7 +1,7 @@
 "use client";
 
-import { Download } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Download, FolderArchive, Package } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardHeader,
@@ -12,17 +12,10 @@ import { Badge } from "@/components/ui/badge";
 import { CodeTabs } from "@/components/code-tabs";
 import GithubIcon from "@/components/githubicon";
 import { useRelease } from "@/components/release-provider";
+import { motion } from "motion/react";
 
 export default function DownloadsPage() {
   const { version, downloads, exeUrl, zipUrl } = useRelease();
-
-  function handleDownload(type: "exe" | "zip") {
-    window.open(
-      type === "exe" ? exeUrl : zipUrl,
-      "_blank",
-      "noopener,noreferrer",
-    );
-  }
 
   const installMethods = [
     {
@@ -46,11 +39,20 @@ export default function DownloadsPage() {
     <div className="container mx-auto mt-5 min-h-screen px-4 py-12">
       <div className="mx-auto max-w-3xl">
         <div className="mb-12 text-center">
+          <div>
+            <motion.img
+              src="/sparklelogo.png"
+              alt="Sparkle Logo"
+              className="mx-auto h-24 w-24 mb-5 mt-2"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+            />
+          </div>
           <h1 className="mb-4 pb-2 text-4xl font-semibold text-foreground sm:text-5xl">
             Download Sparkle
           </h1>
           <p className="text-lg text-muted-foreground">
-            All the ways to get Sparkle on your PC.
+            A free and open-source Windows app to Debloat and Optimize your PC.
           </p>
           {version && (
             <div className="mt-4 flex items-center justify-center gap-4 text-sm text-muted-foreground">
@@ -68,43 +70,33 @@ export default function DownloadsPage() {
                   </span>
                 </span>
               )}
+              <span>Windows 10/11 x64</span>
             </div>
           )}
         </div>
 
         <div className="space-y-8">
           <section>
-            <h2 className="mb-4 text-2xl font-bold tracking-tight text-foreground">
-              Direct Download
-            </h2>
-            <p className="mb-6 text-muted-foreground">
-              Download the latest version directly from GitHub. Choose between
-              the installer or portable zip.
-            </p>
             <div className="grid gap-4 sm:grid-cols-2">
               <Card className="group relative overflow-hidden transition-all duration-300 hover:shadow-lg hover:ring-1 hover:ring-primary/20">
                 <CardHeader>
                   {/* <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-accent/40 text-primary">
                     <Box className="h-5 w-5 text-blue-500" />
                   </div> */}
-                  <CardTitle className="text-base font-semibold">
-                    Installer (.exe)
+                  <CardTitle className="text-base font-semibold flex gap-2">
+                    <Package /> Installer (.exe)
                   </CardTitle>
                   <CardDescription className="mt-2 text-xs text-muted-foreground">
                     Recommended for most users. Guides you through installation
                     with setup options.
                   </CardDescription>
-                  <Button
-                    className="mt-4 w-full"
-                    onClick={() => handleDownload("exe")}
-                    disabled={!version}
-                    asChild
+                  <a
+                    className={`mt-4 w-full ${buttonVariants()}`}
+                    href={exeUrl}
                   >
-                    <a href="#" target="_blank" rel="noopener noreferrer">
-                      <Download className=" h-4 w-4" />
-                      Download .exe
-                    </a>
-                  </Button>
+                    <Download className=" h-4 w-4" />
+                    Download .exe
+                  </a>
                 </CardHeader>
               </Card>
 
@@ -113,23 +105,23 @@ export default function DownloadsPage() {
                   {/* <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-accent/40 text-primary">
                     <Package className="h-5 w-5 text-green-500" />
                   </div> */}
-                  <CardTitle className="text-base font-semibold">
-                    Portable (.zip)
+                  <CardTitle className="text-base font-semibold flex gap-2">
+                    <FolderArchive /> Portable (.zip)
                   </CardTitle>
                   <CardDescription className="mt-2 text-xs text-muted-foreground">
                     No installation required, Extract and run anywhere
                     <br />
                     <br />
                   </CardDescription>
-                  <Button
-                    variant="outline"
-                    className="mt-4 w-full"
-                    onClick={() => handleDownload("zip")}
-                    disabled={!version}
+                  <a
+                    className={`mt-4 w-full ${buttonVariants({
+                      variant: "outline",
+                    })}`}
+                    href={zipUrl}
                   >
                     <Download className="h-4 w-4" />
                     Download .zip
-                  </Button>
+                  </a>
                 </CardHeader>
               </Card>
             </div>
