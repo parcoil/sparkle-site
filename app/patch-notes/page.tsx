@@ -25,21 +25,8 @@ async function getReleases() {
   }
 }
 
-function parseMarkdown(text: string): string {
-  if (!text) return "";
-  text = text.replace(/^### Checksums[\s\S]*$/m, "");
-  let html = text
-    .replace(
-      /^### (.*$)/gm,
-      '<h4 class="text-base font-semibold mt-4 mb-2">$1</h4>',
-    )
-    .replace(
-      /^## (.*$)/gm,
-      '<h3 class="text-lg font-semibold mt-5 mb-2">$1</h3>',
-    )
-    .replace(/^# (.*$)/gm, '<h2 class="text-xl font-bold mt-6 mb-3">$1</h2>')
-    .replace(/^- (.*$)/gm, '<li class="ml-4 list-disc">$1</li>')
-    .replace(/^\* (.*$)/gm, '<li class="ml-4 list-disc">$1</li>')
+function renderInlineMarkdown(text: string): string {
+  return text
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.*?)\*/g, "<em>$1</em>")
     .replace(
@@ -49,21 +36,127 @@ function parseMarkdown(text: string): string {
     .replace(
       /<img([^>]*?)>/gi,
       '<img$1 class="my-4 block max-w-full rounded-lg" />',
-    )
-    .replace(/\n\n/g, '</p><p class="mb-3">')
-    .replace(/\n(?=<li)/g, "\n")
-    .replace("checksums", "");
+    );
+}
 
-  html = '<p class="mb-3">' + html + "</p>";
+function parseMarkdown(text: string): string {
+  if (!text) return "";
 
-  html = html.replace(
-    /<li class="ml-4 list-disc">/g,
-    '<ul class="my-2 ml-4 list-disc space-y-1"><li>',
-  );
-  html = html.replace(/<\/li>\n<li class="ml-4 list-disc">/g, "</li><li>");
-  html = html.replace(/<\/li>(?=[^<])/g, "</li></ul>");
+  // Remove the checksums section that GitHub appends to release notes.
+  const markdown = text.replace(/^### Checksums[\s\S]*$/im, "");
 
-  return html;
+  const html: string[] = [];
+  const listStack: { indent: number; tag: "ul" | "ol" }[] = [];
+  let paragraph: string[] = [];
+
+  const flushParagraph = () => {
+    if (paragraph.length === 0) return;
+    html.push(
+      `<p class="mb-3">${renderInlineMarkdown(paragraph.join(" "))}</p>`,
+    );
+    paragraph = [];
+  };
+
+  const closeLists = () => {
+    while (listStack.length > 0) {
+      const list = listStack.pop()!;
+      html.push(`</li></${list.tag}>`);
+    }
+  };
+
+  const closeListsDeeperThan = (indent: number) => {
+    while (
+      listStack.length > 0 &&
+      listStack[listStack.length - 1].indent > indent
+    ) {
+      const list = listStack.pop()!;
+      html.push(`</li></${list.tag}>`);
+    }
+  };
+
+  const openList = (indent: number, tag: "ul" | "ol") => {
+    const listClass =
+      tag === "ul"
+        ? "my-2 ml-4 list-disc space-y-1"
+        : "my-2 ml-4 list-decimal space-y-1";
+    html.push(`<${tag} class="${listClass}">`);
+    listStack.push({ indent, tag });
+  };
+
+  for (const rawLine of markdown.split("\n")) {
+    const line = rawLine.replace(/\s+$/, "");
+
+    if (!line.trim()) {
+      flushParagraph();
+      closeLists();
+      continue;
+    }
+
+    if (line.startsWith("### ")) {
+      flushParagraph();
+      closeLists();
+      html.push(
+        `<h4 class="text-base font-semibold mt-4 mb-2">${renderInlineMarkdown(line.slice(4))}</h4>`,
+      );
+      continue;
+    }
+
+    if (line.startsWith("## ")) {
+      flushParagraph();
+      closeLists();
+      html.push(
+        `<h3 class="text-lg font-semibold mt-5 mb-2">${renderInlineMarkdown(line.slice(3))}</h3>`,
+      );
+      continue;
+    }
+
+    if (line.startsWith("# ")) {
+      flushParagraph();
+      closeLists();
+      html.push(
+        `<h2 class="text-xl font-bold mt-6 mb-3">${renderInlineMarkdown(line.slice(2))}</h2>`,
+      );
+      continue;
+    }
+
+    const listMatch = line.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
+
+    if (listMatch) {
+      flushParagraph();
+
+      const indent = listMatch[1].replace(/\t/g, "  ").length;
+      const tag = /^\d+\.$/.test(listMatch[2]) ? "ol" : "ul";
+      const content = listMatch[3];
+
+      closeListsDeeperThan(indent);
+
+      const current = listStack[listStack.length - 1];
+
+      if (!current) {
+        openList(indent, tag);
+      } else if (indent > current.indent) {
+        // The parent item is still open, so the nested list goes inside it.
+        openList(indent, tag);
+      } else if (current.tag !== tag) {
+        html.push(`</li></${current.tag}>`);
+        listStack.pop();
+        openList(indent, tag);
+      } else {
+        html.push("</li>");
+      }
+
+      html.push(`<li>${renderInlineMarkdown(content)}`);
+      continue;
+    }
+
+    closeLists();
+    paragraph.push(line.trim());
+  }
+
+  flushParagraph();
+  closeLists();
+
+  return html.join("\n");
 }
 
 export const metadata = {
