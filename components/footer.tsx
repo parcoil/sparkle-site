@@ -83,7 +83,7 @@ export default function Footer() {
         },
         {
           label: "Debloat Script Source Code",
-          href: "https://github.com/Parcoil/Sparkle/blob/main/debloatscript.ps1",
+          href: "https://github.com/thedogecraft/sparkle/blob/v2/tweaks/debloat-windows/apply.ps1",
           external: true,
         },
       ],
