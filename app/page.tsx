@@ -359,8 +359,9 @@ export default function Home() {
             className="mt-10 w-full max-w-200"
           >
             <ThemedScreenshot
-              lightSrc="/sparkle_light.png"
-              darkSrc="/sparkle_dark.png"
+              lightSrc="/pages/sparkle-home-light.png"
+              darkSrc="/pages/sparkle-home-dark.png"
+              oledSrc="/pages/sparkle-home-oled.png"
               alt="Sparkle app showcase"
               width={1382}
               height={761}
@@ -480,6 +481,7 @@ export default function Home() {
                 <ThemedScreenshot
                   lightSrc="/pages/sparkle-tweaks-light.png"
                   darkSrc="/pages/sparkle-tweaks-dark.png"
+                  oledSrc="/pages/sparkle-tweaks-oled.png"
                   alt="Tweaks page"
                   className="mr-5"
                 />
@@ -506,6 +508,7 @@ export default function Home() {
                 <ThemedScreenshot
                   lightSrc="/pages/sparkle-utilities-light.png"
                   darkSrc="/pages/sparkle-utilities-dark.png"
+                  oledSrc="/pages/sparkle-utilities-oled.png"
                   alt="Utilities page"
                   className="mr-5"
                 />
@@ -564,6 +567,7 @@ export default function Home() {
                 <ThemedScreenshot
                   lightSrc="/pages/sparkle-clean-light.png"
                   darkSrc="/pages/sparkle-clean-dark.png"
+                  oledSrc="/pages/sparkle-clean-oled.png"
                   alt="Cleaner page"
                   className="mr-5"
                 />
@@ -590,6 +594,7 @@ export default function Home() {
                 <ThemedScreenshot
                   lightSrc="/pages/sparkle-backup-light.png"
                   darkSrc="/pages/sparkle-backup-dark.png"
+                  oledSrc="/pages/sparkle-backup-oled.png"
                   alt="Backup and restore page"
                   className="mr-5"
                 />
@@ -649,6 +654,7 @@ export default function Home() {
                 <ThemedScreenshot
                   lightSrc="/pages/sparkle-dns-light.png"
                   darkSrc="/pages/sparkle-dns-dark.png"
+                  oledSrc="/pages/sparkle-dns-oled.png"
                   alt="DNS changer page"
                   className="ml-5"
                 />
@@ -675,6 +681,7 @@ export default function Home() {
                 <ThemedScreenshot
                   lightSrc="/pages/sparkle-apps-light.png"
                   darkSrc="/pages/sparkle-apps-dark.png"
+                  oledSrc="/pages/sparkle-apps-oled.png"
                   alt="Apps installer page"
                   className="mr-5"
                 />
@@ -725,7 +732,11 @@ export default function Home() {
                     <motion.div
                       key={faq.question}
                       variants={fadeInUp}
-                      transition={{ duration: 0.55, delay: index * 0.03, ease: smoothEase }}
+                      transition={{
+                        duration: 0.55,
+                        delay: index * 0.03,
+                        ease: smoothEase,
+                      }}
                     >
                       <AccordionItem value={faq.question}>
                         <AccordionTrigger>{faq.question}</AccordionTrigger>

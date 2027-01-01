@@ -59,6 +59,7 @@ export default async function RootLayout({
             defaultTheme="system"
             enableSystem
             disableTransitionOnChange
+            themes={["light", "dark", "oled"]}
           >
             <MaintenancePage />
           </ThemeProvider>
@@ -77,6 +78,7 @@ export default async function RootLayout({
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
+          themes={["light", "dark", "oled"]}
         >
           <ReleaseProvider value={releaseInfo}>
             <Nav />
